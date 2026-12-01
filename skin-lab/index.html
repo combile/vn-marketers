@@ -625,7 +625,10 @@ vi:{
   codeQuiz:"Mã da được xác định từ câu trả lời. Quét khuôn mặt để đo độ dầu, ửng đỏ, đốm nâu và nếp nhăn trực tiếp từ ảnh.",
   shareCode:(c,n)=>`Mã da của mình là ${c} · ${n}. `,
   wxTitle:"Thời tiết làn da hôm nay",
-  wxRetry:"Thử lại", wxHere:"Vị trí hiện tại",
+  wxRetry:"Thử lại", wxPrecise:"Thử lại với vị trí chính xác",
+  wxApprox:"Không lấy được vị trí chính xác nên đang dùng vị trí gần đúng theo mạng.",
+  wxDenied:"Quyền vị trí đang bị chặn. Hãy cho phép trình duyệt truy cập vị trí trong cài đặt điện thoại, hoặc mở trang bằng Safari / Chrome nếu bạn đang ở trong ứng dụng như Zalo.",
+  wxSignal:"Không bắt được tín hiệu vị trí. Hãy kiểm tra dịch vụ định vị (GPS) đã bật chưa.", wxHere:"Vị trí hiện tại",
   wxLoading:"Đang lấy thời tiết tại vị trí của bạn…", wxErr:"Không lấy được dữ liệu thời tiết. Vui lòng thử lại.", wxGeoErr:"Không truy cập được vị trí. Hãy cho phép truy cập vị trí trong trình duyệt rồi thử lại.",
   wxNote:"Vị trí chỉ dùng để lấy dữ liệu thời tiết (làm tròn ~1 km) và không được lưu. Dữ liệu: Open-Meteo, BigDataCloud.",
   wxHum:"Độ ẩm", uvLv:["thấp","trung bình","cao","rất cao","cực cao"],
@@ -706,7 +709,10 @@ en:{
   codeQuiz:"Based on your answers. Scan your face to measure oil, redness, spots and lines directly from your photo.",
   shareCode:(c,n)=>`My skin code is ${c} · ${n}. `,
   wxTitle:"Today's skin weather",
-  wxRetry:"Try again", wxHere:"Your location",
+  wxRetry:"Try again", wxPrecise:"Try exact location again",
+  wxApprox:"Couldn't get your exact location, so this uses an approximate location from your network.",
+  wxDenied:"Location access is blocked. Allow location for your browser in your phone settings, or open this page in Safari / Chrome if you are inside an app like Zalo.",
+  wxSignal:"Couldn't get a location signal. Check that location services (GPS) are on.", wxHere:"Your location",
   wxLoading:"Fetching the weather where you are…", wxErr:"Couldn't get weather data. Please try again.", wxGeoErr:"Location unavailable. Allow location access in your browser and try again.",
   wxNote:"Your location is only used to fetch weather (rounded to ~1 km) and is not stored. Data: Open-Meteo, BigDataCloud.",
   wxHum:"Humidity", uvLv:["low","moderate","high","very high","extreme"],
@@ -787,7 +793,10 @@ ko:{
   codeQuiz:"설문 답변으로 정한 코드예요. 얼굴을 스캔하면 유분 · 붉은기 · 잡티 · 주름을 사진에서 직접 측정해 반영해요.",
   shareCode:(c,n)=>`내 피부 코드는 ${c} · ${n}. `,
   wxTitle:"오늘의 피부 날씨",
-  wxRetry:"다시 시도", wxHere:"현재 위치",
+  wxRetry:"다시 시도", wxPrecise:"정확한 위치로 다시 시도",
+  wxApprox:"정확한 위치를 받지 못해 네트워크 기준 대략적인 위치로 보여드려요.",
+  wxDenied:"위치 권한이 막혀 있어요. 휴대폰 설정에서 브라우저의 위치 접근을 허용하거나, 카카오톡 · Zalo 같은 앱 안이라면 Safari · Chrome에서 열어 주세요.",
+  wxSignal:"위치 신호를 잡지 못했어요. 위치 서비스(GPS)가 켜져 있는지 확인해 주세요.", wxHere:"현재 위치",
   wxLoading:"현재 위치의 날씨를 불러오는 중…", wxErr:"날씨 정보를 가져오지 못했어요. 다시 시도해 주세요.", wxGeoErr:"위치를 확인할 수 없어요. 브라우저에서 위치 권한을 허용한 뒤 다시 시도해 주세요.",
   wxNote:"위치는 날씨 조회에만 쓰이며(약 1km 단위로 반올림) 저장하지 않아요. 데이터: Open-Meteo, BigDataCloud.",
   wxHum:"습도", uvLv:["낮음","보통","높음","매우 높음","위험"],
@@ -1604,40 +1613,52 @@ function wxPlan(w,R){
   if (ac && !dry) tips.push(tw.ac);
   return {head,tips,dry};
 }
+const geoHint=c=>c===1||c===2||c===3?`<p class="wnote">${esc(t(c===1?"wxDenied":"wxSignal"))}</p>`:"";
 function renderWx(){
   if (!S.result) return;
   const box=$("#wx"), w=S.wx, note=`<p class="wnote">${esc(t("wxNote"))}</p>`;
   if (!w){ geoWx(); return; } // ask for location as soon as the report opens
   if (w.loading) box.innerHTML=`<p>${esc(t("wxLoading"))}</p>${note}`;
-  else if (w.err) box.innerHTML=`<p>${esc(t(w.err==="geo"?"wxGeoErr":"wxErr"))}</p><button class="btn primary" type="button" data-wx="geo">${esc(t("wxRetry"))}</button>${note}`;
+  else if (w.err) box.innerHTML=`<p>${esc(t(w.err==="geo"?"wxGeoErr":"wxErr"))}</p>${geoHint(w.code)}<button class="btn primary" type="button" data-wx="geo">${esc(t("wxRetry"))}</button>${note}`;
   else {
     const plan=wxPlan(w,S.result), u=Math.round(w.uvMax);
     const chips=[[`UV ${u} · ${uvLevel(u)}`,u>=8],[`${t("wxHum")} ${Math.round(w.hum)}%`,plan.dry],[`${Math.round(w.temp)}°C`,false]];
     if (w.aqi!=null) chips.push([`AQI ${w.aqi}${w.pm!=null?` · PM2.5 ${Math.round(w.pm)}`:""}`,w.aqi>100]);
     box.innerHTML=`<div class="wh">${esc(t("wxHead")[plan.head])}</div><div class="wp">${esc(w.place||t("wxHere"))}</div>
       <div class="wchips">${chips.map(([s,hi])=>`<span${hi?' class="hi"':""}>${esc(s)}</span>`).join("")}</div>
-      <ul class="wtips">${plan.tips.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>${note}`;
+      <ul class="wtips">${plan.tips.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      ${w.approx!=null?`<p class="wnote">${esc(t("wxApprox"))}</p>${geoHint(w.approx)}<button class="btn ghost" type="button" data-wx="geo">${esc(t("wxPrecise"))}</button>`:""}${note}`;
   }
 }
-function geoWx(){
-  if (!navigator.geolocation){ S.wx={err:"geo"}; renderWx(); return; }
+async function geoWx(){
   S.wx={loading:1}; renderWx();
-  navigator.geolocation.getCurrentPosition(p=>loadWx(p.coords.latitude,p.coords.longitude),
-    ()=>{ S.wx={err:"geo"}; renderWx(); }, {timeout:10000, maximumAge:600000});
+  const ask=o=>new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,o));
+  let code=0; // GeolocationPositionError: 1 denied (site, phone settings or in-app browser) · 2 unavailable · 3 timeout
+  if (navigator.geolocation){
+    try{ const p=await ask({timeout:15000,maximumAge:1800000}); return loadWx(p.coords.latitude,p.coords.longitude); }catch(e){ code=e.code||0; }
+    if (code!==1) try{ const p=await ask({enableHighAccuracy:true,timeout:20000,maximumAge:0}); return loadWx(p.coords.latitude,p.coords.longitude); }catch(e){ code=e.code||code; }
+  }
+  track("weather_geo_error",{code});
+  // fall back to an approximate location from the network so the card still works
+  try{
+    const g=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=${S.lang}`).then(r=>r.ok?r.json():Promise.reject(r.status));
+    if (g.latitude==null) throw 0;
+    return loadWx(g.latitude,g.longitude,{place:g.city||g.locality||g.principalSubdivision||"",code});
+  }catch(e){ S.wx={err:"geo",code}; renderWx(); }
 }
-async function loadWx(lat,lon){
+async function loadWx(lat,lon,approx){
   S.wx={loading:1}; renderWx();
   const q=`latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}`, j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
   try{
     const [f,a,g]=await Promise.all([
       j(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,relative_humidity_2m&daily=uv_index_max&timezone=auto&forecast_days=1`),
       j(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm2_5,us_aqi`).catch(()=>null),
-      j(`https://api.bigdatacloud.net/data/reverse-geocode-client?${q}&localityLanguage=${S.lang}`).catch(()=>null)
+      approx?null:j(`https://api.bigdatacloud.net/data/reverse-geocode-client?${q}&localityLanguage=${S.lang}`).catch(()=>null)
     ]);
     const ac=a&&a.current||{};
-    S.wx={place:g&&(g.city||g.locality||g.principalSubdivision)||"", uvMax:f.daily.uv_index_max[0]||0,
+    S.wx={place:approx?approx.place:g&&(g.city||g.locality||g.principalSubdivision)||"", approx:approx?approx.code:null, uvMax:f.daily.uv_index_max[0]||0,
           hum:f.current.relative_humidity_2m, temp:f.current.temperature_2m, aqi:ac.us_aqi??null, pm:ac.pm2_5??null};
-    track("weather_loaded",{uv:Math.round(S.wx.uvMax),aqi:S.wx.aqi});
+    track("weather_loaded",{uv:Math.round(S.wx.uvMax),aqi:S.wx.aqi,approx:!!approx});
   }catch(e){ S.wx={err:"api"}; }
   renderWx();
 }
