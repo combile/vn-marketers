@@ -368,7 +368,7 @@ footer{position:relative;z-index:1;padding:18px 16px 30px;text-align:center;font
 
     <div class="stats glass">
       <div><b>7</b><span data-i18n="stat1"></span></div>
-      <div><b>60s</b><span data-i18n="stat2"></span></div>
+      <div><b>16</b><span data-i18n="stat2"></span></div>
       <div><b>468</b><span data-i18n="stat3"></span></div>
     </div>
 
@@ -503,7 +503,6 @@ footer{position:relative;z-index:1;padding:18px 16px 30px;text-align:center;font
     <div class="sec-title"><h3 data-i18n="wxTitle"></h3><span>LIVE</span></div>
     <div class="glass wx" id="wx"></div>
 
-    <button class="btn primary" id="pdfBtn" style="margin-top:18px" data-i18n="pdfBtn"></button>
 
     <div class="sec-title needscan"><h3 data-i18n="detailTitle"></h3><span>7 METRICS</span></div>
     <div class="glass mlist needscan"><div id="mlist"></div><p class="method" id="method"></p></div>
@@ -535,6 +534,8 @@ footer{position:relative;z-index:1;padding:18px 16px 30px;text-align:center;font
     </div>
 
     <div class="stack" style="margin-top:18px">
+      <button class="btn primary" id="pdfBtn" data-i18n="pdfBtn"></button>
+      <p class="wnote hidden" id="pdfNote" style="margin:0;text-align:center"></p>
       <button class="btn gold hidden" id="nextCustomer" data-i18n="nextCustomer"></button>
       <button class="btn link" id="restart" data-i18n="restart"></button>
     </div>
@@ -566,12 +567,12 @@ const T = {
 vi:{
   tag:"AI Skin Lab · LUXBANO",
   homeTitle:'Phân tích da bằng <span class="grad">AI</span> trong 60 giây',
-  homeSub:"Quét khuôn mặt, trả lời 6 câu hỏi và nhận công thức chăm sóc da dành riêng cho bạn.",
-  stat1:"chỉ số da", stat2:"phân tích", stat3:"điểm nhận diện",
+  homeSub:"Quét khuôn mặt, trả lời 6 câu hỏi và nhận mã da 16 loại, bản đồ vùng da cùng công thức chăm sóc da dành riêng cho bạn.",
+  stat1:"chỉ số da", stat2:"loại da", stat3:"điểm nhận diện",
   start:"Bắt đầu quét da",
   st1t:"Quét khuôn mặt", st1d:"AI nhận diện 468 điểm trên khuôn mặt để đọc làn da của bạn",
   st2t:"Trả lời 6 câu hỏi", st2d:"Lối sống: ánh nắng, máy lạnh, mối quan tâm về da",
-  st3t:"Nhận Skin Report & voucher", st3d:"Điểm da, sản phẩm phù hợp nhất và quy trình riêng",
+  st3t:"Nhận Skin Report & voucher", st3d:"Mã da 16 loại, bản đồ vùng da, thời tiết làn da hôm nay & báo cáo PDF",
   privacy:"Ảnh được xử lý ngay trên điện thoại của bạn và không được tải lên máy chủ.",
   camTag:"Bước 1 · AI Skin Scan", camTitle:"Quét khuôn mặt", camSub:"Đưa khuôn mặt vào khung, nhìn thẳng và giữ yên — AI sẽ tự động chụp.",
   camPh:"Nhấn “Mở camera” để bắt đầu quét", camHint:"Giữ khuôn mặt trong khung",
@@ -617,8 +618,9 @@ vi:{
   why:{bright:"Da có dấu hiệu xỉn màu / không đều màu",sun:"Tiếp xúc nhiều với ánh nắng hằng ngày",firm:"Quan tâm đến nếp nhăn & độ đàn hồi",age:"Giai đoạn da cần chăm sóc độ săn chắc",dry:"Da / cơ thể có xu hướng khô",ac:"Ở trong phòng máy lạnh nhiều giờ",calm:"Da dễ ửng đỏ — cần dưỡng ẩm & củng cố hàng rào da",scan:p=>`AI Scan: “${p}” là chỉ số cần ưu tiên`},
   viewRes:"Kết quả", viewMap:"Bản đồ vùng da",
   zones:{1:"Trán",2:"Má",3:"Má",4:"Mũi",5:"Cằm"}, zoneIssue:{shine:"Bóng dầu",red:"Ửng đỏ",spots:"Đốm nâu",pores:"Lỗ chân lông",lines:"Nếp nhăn"}, zoneGood:"Ổn định",
-  zoneNote:"Bản đồ hiển thị vị trí đốm nâu, ửng đỏ, lỗ chân lông, nếp nhăn và vùng bóng dầu phát hiện trên ảnh. Tùy chất lượng camera, lỗ chân lông và nếp nhăn có thể chỉ được nhận diện một phần. Bảng trên là điểm đo theo từng vùng (càng cao càng tốt); trán là vùng tham chiếu để đo ửng đỏ nên không có điểm ửng đỏ.",
-  layerAll:"Tất cả", pdfBtn:"Tải báo cáo PDF", pdfWait:"Đang tạo PDF…", pdfErr:"Không tạo được PDF. Vui lòng thử lại.",
+  zoneNote:"Bản đồ hiển thị vị trí đốm nâu, ửng đỏ, lỗ chân lông, nếp nhăn và vùng bóng dầu phát hiện trên ảnh. Tùy chất lượng camera, lỗ chân lông và nếp nhăn có thể chỉ được nhận diện một phần. Bảng trên là điểm đo theo từng vùng (càng cao càng tốt).",
+  photoBusy:"Đang phân tích ảnh…", layerAll:"Tất cả", pdfBtn:"Tải báo cáo PDF", pdfWait:"Đang tạo PDF…", pdfErr:"Không tạo được PDF. Vui lòng thử lại.",
+  pdfReady:"Lưu / chia sẻ PDF", pdfInApp:"Trong ứng dụng như Zalo, PDF có thể không tải được. Hãy mở trang bằng Safari / Chrome để lưu.",
   pdfTitle:"Báo cáo phân tích da tổng hợp", pdfDate:"Ngày phân tích", pdfLocal:"Báo cáo được tạo ngay trên thiết bị của bạn; ảnh khuôn mặt không được gửi lên máy chủ.",
   codeTag:"Mã da của bạn",
   codeCam:"4 trục dựa trên hệ phân loại da Baumann, kết hợp số đo từ ảnh và câu trả lời của bạn.",
@@ -650,12 +652,12 @@ vi:{
 en:{
   tag:"AI Skin Lab · LUXBANO",
   homeTitle:'Your <span class="grad">AI skin analysis</span> in 60 seconds',
-  homeSub:"Scan your face, answer 6 questions and get a skincare formula matched to you.",
-  stat1:"skin metrics", stat2:"analysis", stat3:"face landmarks",
+  homeSub:"Scan your face, answer 6 questions and get your 16-type skin code, a zone map and a skincare formula matched to you.",
+  stat1:"skin metrics", stat2:"skin types", stat3:"face landmarks",
   start:"Start skin scan",
   st1t:"Scan your face", st1d:"AI maps 468 points on your face to read your skin",
   st2t:"Answer 6 questions", st2d:"Lifestyle: sun, air-conditioning, skin concerns",
-  st3t:"Get your Skin Report & voucher", st3d:"Skin score, best product match and your routine",
+  st3t:"Get your Skin Report & voucher", st3d:"16-type skin code, zone map, today's skin weather & PDF report",
   privacy:"Your photo is processed on your phone and never uploaded to a server.",
   camTag:"Step 1 · AI Skin Scan", camTitle:"Scan your face", camSub:"Fit your face in the frame, look straight and hold still — the AI captures automatically.",
   camPh:"Tap “Open camera” to start scanning", camHint:"Keep your face inside the frame",
@@ -701,8 +703,9 @@ en:{
   why:{bright:"Signs of dullness / uneven tone",sun:"High daily sun exposure",firm:"You care about lines & elasticity",age:"A stage where firmness care matters",dry:"Skin / body tends to be dry",ac:"Many hours in air-conditioning",calm:"Skin reddens easily — moisture & barrier care help",scan:p=>`AI Scan: “${p}” is a priority`},
   viewRes:"Analysis", viewMap:"Zone map",
   zones:{1:"Forehead",2:"Cheek",3:"Cheek",4:"Nose",5:"Chin"}, zoneIssue:{shine:"Shine",red:"Redness",spots:"Spots",pores:"Pores",lines:"Lines"}, zoneGood:"Balanced",
-  zoneNote:"The map shows where spots, redness, pores, lines and shine were detected on your photo. Depending on camera quality, pores and lines may be only partly detected. The table above scores each zone (higher is better); the forehead is the redness reference, so it has no redness score.",
-  layerAll:"All", pdfBtn:"Download PDF report", pdfWait:"Creating PDF…", pdfErr:"Couldn't create the PDF. Please try again.",
+  zoneNote:"The map shows where spots, redness, pores, lines and shine were detected on your photo. Depending on camera quality, pores and lines may be only partly detected. The table above scores each zone (higher is better).",
+  photoBusy:"Analyzing photo…", layerAll:"All", pdfBtn:"Download PDF report", pdfWait:"Creating PDF…", pdfErr:"Couldn't create the PDF. Please try again.",
+  pdfReady:"Save / share PDF", pdfInApp:"Inside apps like Zalo, the PDF may not download. Open this page in Safari / Chrome to save it.",
   pdfTitle:"Comprehensive Skin Analysis Report", pdfDate:"Analysis date", pdfLocal:"This report was created on your device; your face photo was not sent to any server.",
   codeTag:"Your skin code",
   codeCam:"Four axes modeled on the Baumann skin typing system, combining photo measurements with your answers.",
@@ -734,12 +737,12 @@ en:{
 ko:{
   tag:"AI Skin Lab · LUXBANO",
   homeTitle:'<span class="grad">AI 피부 진단</span>, 60초면 충분합니다',
-  homeSub:"얼굴을 스캔하고 6가지 질문에 답하면, 나에게 맞는 기능성 포뮬러를 추천해 드립니다.",
-  stat1:"피부 지표", stat2:"진단 시간", stat3:"얼굴 포인트",
+  homeSub:"얼굴을 스캔하고 6가지 질문에 답하면 16유형 피부 코드와 존 맵, 나에게 맞는 기능성 포뮬러를 알려 드립니다.",
+  stat1:"피부 지표", stat2:"피부 유형", stat3:"얼굴 포인트",
   start:"피부 스캔 시작",
   st1t:"얼굴 스캔", st1d:"AI가 얼굴의 468개 포인트를 인식해 피부를 읽습니다",
   st2t:"6가지 질문", st2d:"생활 습관: 햇빛, 에어컨, 피부 고민",
-  st3t:"Skin Report & 바우처", st3d:"피부 점수, 베스트 매치 제품, 나만의 루틴",
+  st3t:"Skin Report & 바우처", st3d:"16유형 피부 코드, 존 맵, 오늘의 피부 날씨, PDF 결과지",
   privacy:"사진은 휴대폰 안에서만 처리되며 서버로 전송되지 않습니다.",
   camTag:"STEP 1 · AI 스킨 스캔", camTitle:"얼굴 스캔", camSub:"프레임 안에 얼굴을 맞추고 정면을 바라본 채 잠시 멈춰 주세요 — AI가 자동 촬영합니다.",
   camPh:"‘카메라 열기’를 눌러 스캔을 시작하세요", camHint:"얼굴을 프레임 안에 유지해 주세요",
@@ -785,8 +788,9 @@ ko:{
   why:{bright:"피부가 칙칙하거나 톤이 고르지 않아요",sun:"일상 자외선 노출이 많아요",firm:"주름 · 탄력 고민이 있어요",age:"탄력 관리가 중요해지는 시기예요",dry:"피부 · 바디가 건조한 편이에요",ac:"에어컨 실내에 오래 머물러요",calm:"쉽게 붉어지는 편 — 보습 · 장벽 케어가 도움돼요",scan:p=>`AI 스캔: ‘${p}’ 우선 관리 필요`},
   viewRes:"분석 결과", viewMap:"존 맵",
   zones:{1:"이마",2:"볼",3:"볼",4:"코",5:"턱"}, zoneIssue:{shine:"유분",red:"붉은기",spots:"잡티",pores:"모공",lines:"주름"}, zoneGood:"양호",
-  zoneNote:"사진에서 감지한 잡티 · 붉은기 · 모공 · 주름 · 유분의 위치를 표시해요. 카메라 화질에 따라 모공과 주름은 일부만 잡힐 수 있어요. 위 표는 영역별 측정 점수(높을수록 좋음)이며, 이마는 붉은기 측정의 기준 영역이라 붉은기 점수가 없어요.",
-  layerAll:"전체", pdfBtn:"종합 결과지 PDF 다운로드", pdfWait:"PDF 만드는 중…", pdfErr:"PDF를 만들지 못했어요. 다시 시도해 주세요.",
+  zoneNote:"사진에서 감지한 잡티 · 붉은기 · 모공 · 주름 · 유분의 위치를 표시해요. 카메라 화질에 따라 모공과 주름은 일부만 잡힐 수 있어요. 위 표는 영역별 측정 점수예요(높을수록 좋음).",
+  photoBusy:"사진 분석 중…", layerAll:"전체", pdfBtn:"종합 결과지 PDF 다운로드", pdfWait:"PDF 만드는 중…", pdfErr:"PDF를 만들지 못했어요. 다시 시도해 주세요.",
+  pdfReady:"PDF 저장 · 공유하기", pdfInApp:"카카오톡 · Zalo 같은 앱 안에서는 PDF 저장이 안 될 수 있어요. Safari · Chrome에서 열어 저장해 주세요.",
   pdfTitle:"종합 피부 분석 결과지", pdfDate:"분석 일시", pdfLocal:"이 결과지는 기기 안에서 만들어졌으며, 얼굴 사진은 서버로 전송되지 않았어요.",
   codeTag:"나의 피부 코드",
   codeCam:"Baumann 피부 타입 체계의 4개 축을 바탕으로 사진 측정값과 설문 답변을 함께 반영했어요.",
@@ -1135,6 +1139,9 @@ $("#camFile").onchange = e=>{
 };
 async function processShot(){
   warn(""); sizeMesh();
+  // keep "use photo" locked until the analysis is in, or the report could open without the photo
+  $("#camUse").disabled=true; $("#countdown").textContent=t("photoBusy");
+  await new Promise(ok=>requestAnimationFrame(()=>setTimeout(ok,0))); // let the message paint before the heavy pass
   const lm = await withTimeout(loadLandmarker(), 10000);
   let pts=null;
   if (lm){ await setMode("IMAGE"); const r=lm.detect(shot); pts=(r.faceLandmarks&&r.faceLandmarks[0])||null; }
@@ -1148,6 +1155,7 @@ async function processShot(){
     $("#camOk").classList.remove("hidden");
   }
   if (!a.ok) warn(t("noFace")); else if (a.meanL<70) warn(t("tooDark"));
+  $("#countdown").textContent=""; $("#camUse").disabled=false;
 }
 $("#camUse").onclick = ()=>Object.keys(S.answers).length===QUIZ.length ? runAnalysis() : goQuiz();
 $("#nsScan").onclick = ()=>{ track("noscan_to_scan"); camUI("idle"); show("s-cam"); loadLandmarker(); };
@@ -1163,7 +1171,7 @@ $("#camSkip").onclick = ()=>{ stopCam(); S.img=null; S.pts=null; S.shotURL=null;
 const LM_DEF={10:[.5,.14],9:[.5,.33],33:[.33,.40],133:[.44,.40],362:[.56,.40],263:[.67,.40],6:[.5,.42],4:[.5,.55],
   61:[.40,.66],291:[.60,.66],17:[.5,.71],152:[.5,.78],234:[.20,.48],454:[.80,.48]};
 /* raw measurement → score: [raw that scores 95, raw that scores 25] */
-const SCORE_CAL={spots:[.25,3], mottle:[.9,3.2], red:[1.5,18], texture:[.9,2.6], shine:[.5,8], lines:[1.1,3]};
+const SCORE_CAL={spots:[.25,3], mottle:[.9,3.2], red:[1,15], texture:[.9,2.6], shine:[.5,8], lines:[1.1,3]};
 const toScore=(v,[g,b])=>clamp(95-(v-g)/(b-g)*70,10,98);
 const SRGB_LIN=new Float32Array(256).map((_,i)=>{ const c=i/255; return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4); });
 const median=a=>{ if (!a.length) return 0; const s=Float32Array.from(a).sort(); return s[s.length>>1]; };
@@ -1265,13 +1273,6 @@ function analyseImage(cv,pts,aiAvailable){
   const mottle=n1?Math.sqrt(Math.max(0,s2/n1-(s1/n1)**2)):0;
   const lines=cn>50?.6*(fo/(fn||1))+.4*(cr/cn):fo/(fn||1);
 
-  // redness relative to the person's forehead (lighting tint cancels out)
-  const fA=[],cA=[];
-  for (let i=0;i<N;i+=2) if (skin[i]){ if (reg[i]===1) fA.push(A[i]); else if (reg[i]===2||reg[i]===3) cA.push(A[i]); }
-  const refA=fA.length>150?median(fA):mA, red=new Uint8Array(N); let redN=0, redBase=0;
-  for (let i=0;i<N;i++){ const r=reg[i]; if (!skin[i]||r<2||r>5) continue; redBase++; if (A[i]>refA+6){ red[i]=1; redN++; } }
-  const redPct=redN/(redBase||1)*100;
-
   // detail layers for the zone map, detected over the whole face (oval minus eyes, brows, lips) rather than the scoring regions
   const face=new Uint8Array(N), inner=new Uint8Array(N), poly=(idx,k,val,face)=>{
     const ps=idx.map(P), cx=ps.reduce((s,p)=>s+p[0],0)/ps.length, cy=ps.reduce((s,p)=>s+p[1],0)/ps.length, [kx,ky]=k.length?k:[k,k], q=ps.map(([x,y])=>[cx+(x-cx)*kx,cy+(y-cy)*ky]);
@@ -1316,19 +1317,20 @@ function analyseImage(cv,pts,aiAvailable){
   }
   const spotN=blobs(sC,(n,bw,bh)=>n>=4 && n<=maxA && Math.max(bw,bh)<2.2*Math.min(bw,bh)+2 && n/(bw*bh)>.35, spotL);
   const lineN=blobs(lC,(n,bw,bh)=>Math.max(bw,bh)>=.03*fw && n/(bw*bh)<.45, lineM);
-  const redS=boxMean(rC,fs,W,H,2); for (let i=0;i<N;i++) if (redS[i]>.5&&fs[i]) redL++;
+  const redS=boxMean(rC,fs,W,H,2), red=new Uint8Array(N); for (let i=0;i<N;i++) if (redS[i]>.5&&fs[i]){ red[i]=1; redL++; }
+  const redPct=redL/(faceN||1)*100; // redness used for the score, the evidence overlay, the zone table and the map layer
   const poreL=pores.filter(i=>!spotL[i]&&!lineM[i]);
 
-  // per-zone shine / redness / spots for the zone map (forehead is the redness reference, so it has none)
+  // per-zone shine / redness / spots for the zone map
   const zs=[0,1,2,3,4,5].map(()=>({n:0,sk:0,sh:0,rd:0,sp:0}));
   for (let i=0;i<N;i++){ const r=reg[i]; if (!r||r>5) continue; const z=zs[r]; z.n++;
     if (L[i]>mL+14 && Math.hypot(A[i],B[i])<.8*mC) z.sh++;
-    if (skin[i]){ z.sk++; if (red[i]) z.rd++; } }
+    if (fs[i]){ z.sk++; if (red[i]) z.rd++; } }
   spots.forEach(([sx,sy,r])=>{ const z=reg[(sy|0)*W+(sx|0)]; if (z&&z<6) zs[z].sp+=Math.PI*r*r; });
   const zones=REG.filter(g=>g[0]<6).map(([id,[cx,cy],rx,ry])=>{ const z=zs[id];
-    return {id, cx, cy, rx, ry, rot:th*180/Math.PI, shine:z.sh/(z.n||1)*100, red:id===1?null:z.rd/(z.sk||1)*100, spots:z.sp/(z.sk||1)*100}; });
+    return {id, cx, cy, rx, ry, rot:th*180/Math.PI, shine:z.sh/(z.n||1)*100, red:z.rd/(z.sk||1)*100, spots:z.sp/(z.sk||1)*100}; });
 
-  const raw={spots:spotPx/(skinN||1)*100, mottle, red:redPct+Math.max(0,median(cA)-refA)*1.5,
+  const raw={spots:spotPx/(skinN||1)*100, mottle, red:redPct,
              texture:tx/(tn||1), shine:shineN/(tz||1)*100, lines};
   const s=k=>toScore(raw[k],SCORE_CAL[k]);
   const m={radiance:s("mottle"), spots:s("spots"), calm:s("red"), pores:Math.round(.7*s("texture")+.3*s("shine")), lines:s("lines")};
@@ -1344,7 +1346,7 @@ function analyseImage(cv,pts,aiAvailable){
   const fill=(mask,rgba,thick)=>(cx,px)=>{ for (let i=0;i<N;i++) if (mask(i)){ px.set(rgba,i*4); if (thick){ px.set(rgba,(i+1)*4); px.set(rgba,(i+W)*4); } } cx.putImageData(new ImageData(px,W,H),0,0); };
   const layers={
     spots:layer(fill(i=>spotL[i],[105,55,20,225]), spotN),
-    red:layer(fill(i=>redS[i]>.5&&fs[i],[240,65,55,190]), Math.round(redL/(faceN||1)*100)),
+    red:layer(fill(i=>red[i],[240,65,55,190]), Math.round(redPct)),
     pores:layer((cx)=>{ cx.fillStyle="rgba(130,200,40,.95)"; poreL.forEach(i=>{ cx.beginPath(); cx.arc(i%W,(i/W)|0,1.6,0,6.283); cx.fill(); }); }, poreL.length),
     lines:layer(fill(i=>lineM[i],[50,80,255,235],1), lineN),
     shine:layer(fill(i=>shineL[i],[90,200,255,170]), Math.round(shineN2/(faceN||1)*100))
@@ -1577,6 +1579,8 @@ function renderResult(animate){
   $("#method").textContent=R.has?t("methodCam"):t("methodQuiz");
 
   $("#nextCustomer").classList.toggle("hidden",!S.booth);
+  $("#pdfNote").classList.toggle("hidden",!IN_APP); if (IN_APP) $("#pdfNote").textContent=t("pdfInApp");
+  if (S.pdf && S.pdf.result===R && S.pdf.lang===L) $("#pdfBtn").textContent=t("pdfReady");
   $("#vProd").textContent=hp.name[L];
   const v=loadVoucher();
   if (v) showVoucher(v); else { $("#leadCard").classList.remove("hidden"); $("#voucherWrap").classList.add("hidden"); }
@@ -1723,13 +1727,22 @@ async function makePDF(){
       if (i) pdf.addPage();
       pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
     }
-    pdf.save(`LUXBANO-Skin-Report-${ymd}.pdf`);
+    const name=`LUXBANO-Skin-Report-${ymd}.pdf`, file=new File([pdf.output("blob")],name,{type:"application/pdf"});
     track("pdf_download",{pages:n,withImage:R.has});
-    btn.textContent=t("pdfBtn");
+    // phones: hand the file to the share sheet (Save to Files, Zalo…); sharing needs a fresh tap, so the button turns into "save / share"
+    if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})){ S.pdf={file,lang:L,result:R}; btn.textContent=t("pdfReady"); }
+    else { saveFile(file); btn.textContent=t("pdfBtn"); }
   }catch(e){ console.error(e); btn.textContent=t("pdfErr"); setTimeout(()=>btn.textContent=t("pdfBtn"),3000); }
   box.remove(); btn.disabled=false;
 }
-$("#pdfBtn").onclick=makePDF;
+function saveFile(file){ const a=document.createElement("a"), u=URL.createObjectURL(file); a.href=u; a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); }
+$("#pdfBtn").onclick=async()=>{
+  const p=S.pdf;
+  if (!p || p.lang!==S.lang || p.result!==S.result) return makePDF();
+  try{ await navigator.share({files:[p.file],title:t("pdfTitle")}); track("pdf_share"); }
+  catch(e){ if (e.name!=="AbortError") saveFile(p.file); }
+};
+const IN_APP=/KAKAOTALK|Zalo|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent); // in-app browsers often block file downloads
 
 /* ============================================================
    Lead capture + voucher
