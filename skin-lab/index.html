@@ -137,8 +137,8 @@ h3{font-size:15px;font-weight:600}
 .okmsg{color:var(--good);font-size:13px;margin-top:10px;font-weight:600;text-align:center}
 
 /* ---------- quiz ---------- */
-.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:18px}
-.segs i{height:4px;border-radius:4px;background:var(--glass2);transition:background .3s}
+.segs{display:flex;gap:5px;margin-bottom:18px}
+.segs i{flex:1;height:4px;border-radius:4px;background:var(--glass2);transition:background .3s}
 .segs i.on{background:var(--accent)}
 .qcount{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.18em}
 .opts{margin-top:18px;display:grid;gap:10px}
@@ -172,6 +172,20 @@ h3{font-size:15px;font-weight:600}
 .facecard .topline{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;z-index:2}
 .facecard .topline span{font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,253,248,.94);color:#12363A;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .facecard .topline b{color:#C0633A;font-family:var(--mono)}
+.vtabs{display:flex;gap:4px;margin-top:14px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--gb)}
+.vtabs button{flex:1;border:0;background:transparent;padding:9px 0;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
+.vtabs button.on{background:var(--accent);color:var(--on-accent)}
+.ltabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ltabs button{display:flex;align-items:center;gap:6px;border:1px solid var(--gb);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+.ltabs button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.ltabs b{font-family:var(--mono);color:var(--muted)}
+.ltabs i{width:10px;height:10px;border-radius:50%;flex:none}
+.ly-spots{background:#69371A}.ly-red{background:#F04137}.ly-pores{background:#82C828}.ly-lines{background:#3250FF}.ly-shine{background:#5AC8FF}
+.facecard.map .overall,.facecard.map .shade,.facecard.map .topline{display:none}
+.zlist{margin-top:10px;padding:8px 16px 14px}
+.zrow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;font-size:12px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--gb)}
+.zrow em{font-style:normal;font-weight:700;color:var(--heading)}
+.zrow b{font-family:var(--mono)}
 .facecard .shade{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,transparent,rgba(5,32,31,.75));pointer-events:none}
 .overall{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:14px;padding:12px 14px;z-index:2;background:var(--ov-bg);color:var(--ov-text);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .gauge{width:80px;height:80px;flex:none;position:relative}
@@ -212,6 +226,48 @@ h3{font-size:15px;font-weight:600}
 .noscan h3{font-size:17px;margin-top:6px;color:var(--heading)}
 .noscan p{font-size:13.5px;color:var(--muted);margin-top:6px}
 .noscan .btn{margin-top:14px}
+.scode{margin-top:14px;padding:18px;text-align:center}
+.code4{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.code4 b{font-family:var(--mono);font-size:28px;font-weight:700;width:46px;height:54px;display:grid;place-items:center;border-radius:12px;background:var(--gold-soft);color:var(--heading)}
+.scode h3{font-size:20px;margin-top:12px;color:var(--heading)}
+.scode .cmeta{font-size:12px;color:var(--muted);margin-top:2px}
+.axes{margin-top:16px;display:grid;gap:10px}
+.axis{display:grid;grid-template-columns:96px 1fr 96px;gap:8px;align-items:center;font-size:11.5px;color:var(--muted)}
+.axis span:first-child{text-align:left} .axis span:last-child{text-align:right}
+.axis .on{color:var(--heading);font-weight:700}
+.axis .tr{position:relative;height:6px;border-radius:6px;background:var(--track)}
+.axis .tr i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--on-accent);transform:translate(-50%,-50%)}
+.ctips{margin-top:16px;text-align:left;display:grid;gap:9px;font-size:13px;list-style:none}
+.ctips li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.ctips li b{flex:none;font-family:var(--mono);width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;background:var(--sel);color:var(--accent)}
+.cnote{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+.wx{margin-top:10px;padding:16px}
+.wx .wh{font-size:17px;font-weight:800;color:var(--heading)}
+.wx .wp{font-size:12px;color:var(--muted);margin-top:2px}
+.wx p{font-size:13.5px;color:var(--muted)}
+.wx .btn{margin-top:12px}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wchips span{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:8px;background:var(--sel);color:var(--text)}
+.wchips span.hi{color:var(--low);background:var(--gold-soft)}
+.wtips{margin-top:12px;display:grid;gap:8px;font-size:13.5px;padding-left:18px;line-height:1.45}
+.rpt{position:absolute;left:-10000px;top:0;width:794px;
+  --bg:#F3ECE1; --surface:#FFFDF8; --glass:#FFFDF8; --gb:rgba(14,74,79,.12); --text:#12363A; --muted:#677B79; --heading:#0E4A4F; --accent:#0E4A4F; --on-accent:#FBF6EC;
+  --gold:#B08A45; --gold-soft:#F1E5CC; --sel:rgba(14,74,79,.06); --good:#16676D; --mid:#A8802F; --low:#C0633A; --track:rgba(14,74,79,.12); color:var(--text)}
+.rpage{width:794px;height:1123px;padding:40px 44px 28px;background:#FFFDF8;box-sizing:border-box;display:flex;flex-direction:column}
+.rbody{flex:1;min-height:0;overflow:hidden}
+.rh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--accent);padding-bottom:10px}
+.rh b{color:var(--accent)}
+.rtitle{margin-top:22px} .rtitle h1{font-size:28px;color:var(--heading);margin:0} .rtitle p{font-size:12px;color:var(--muted);margin-top:4px}
+.rrow{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:20px;align-items:start}
+.rrow img{width:100%;border-radius:16px;display:block}
+.rbig{font-family:var(--mono);font-size:64px;font-weight:700;color:var(--heading);line-height:1} .rbig small{font-size:18px;color:var(--muted)}
+.rverd{font-size:20px;font-weight:800;color:var(--good);margin-top:6px}
+.rs{margin-top:20px} .rs h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)} .rleg span{display:flex;align-items:center;gap:6px} .rleg i{width:10px;height:10px;border-radius:50%}
+.rpt .glass{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface);border:1px solid var(--gb)}
+.rpt .scode{margin-top:0} .rpt .buy{display:none} .rpt .wx{margin-top:0}
+.rfoot{flex:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--gb);font-size:10px;color:var(--muted);line-height:1.5}
+.wnote{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
 .mrow .src{font-size:10px;font-weight:600;margin-left:8px;padding:2px 7px;border-radius:999px;border:1px solid var(--gb);color:var(--muted);vertical-align:1px}
 .mrow .src.ph{border-color:var(--accent);color:var(--accent)}
 .evlegend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
@@ -396,6 +452,8 @@ footer{position:relative;z-index:1;padding:18px 16px 30px;text-align:center;font
     <span class="kicker" data-i18n="resTag"></span>
     <h2 style="margin-top:8px"><span class="grad">Skin Report</span></h2>
 
+    <div class="glass scode" id="sCode"></div>
+
     <div class="glass noscan hidden" id="noScan">
       <div class="pen" id="nsType"></div>
       <h3 data-i18n="noScanTitle"></h3>
@@ -403,6 +461,9 @@ footer{position:relative;z-index:1;padding:18px 16px 30px;text-align:center;font
       <button class="btn primary" id="nsScan" data-i18n="noScanBtn"></button>
     </div>
 
+    <div class="vtabs needscan" id="viewTabs"><button type="button" data-view="res" data-i18n="viewRes"></button><button type="button" data-view="map" data-i18n="viewMap"></button></div>
+
+    <div class="ltabs hidden" id="layerTabs"></div>
     <div class="facecard panel needscan">
       <img id="resImg" alt="">
       <svg id="callouts" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"></svg>
@@ -423,6 +484,7 @@ footer{position:relative;z-index:1;padding:18px 16px 30px;text-align:center;font
       </div>
     </div>
     <div class="evlegend hidden" id="evLegend"></div>
+    <div class="glass zlist hidden" id="zoneList"></div>
 
     <div class="icons needscan" id="icons"></div>
 
@@ -437,6 +499,11 @@ footer{position:relative;z-index:1;padding:18px 16px 30px;text-align:center;font
 
     <div class="sec-title"><h3 data-i18n="routineTitle"></h3><span>AM · PM · BODY</span></div>
     <div class="routine" id="routine"></div>
+
+    <div class="sec-title"><h3 data-i18n="wxTitle"></h3><span>LIVE</span></div>
+    <div class="glass wx" id="wx"></div>
+
+    <button class="btn primary" id="pdfBtn" style="margin-top:18px" data-i18n="pdfBtn"></button>
 
     <div class="sec-title needscan"><h3 data-i18n="detailTitle"></h3><span>7 METRICS</span></div>
     <div class="glass mlist needscan"><div id="mlist"></div><p class="method" id="method"></p></div>
@@ -546,8 +613,36 @@ vi:{
   nextCustomer:"Khách hàng tiếp theo", restart:"Làm lại từ đầu",
   disclaimer:"Kết quả chỉ mang tính tham khảo cho việc chăm sóc da mỹ phẩm, không phải chẩn đoán y khoa. Nếu da có vấn đề bất thường, hãy tham khảo ý kiến bác sĩ da liễu.",
   m_radiance:"Độ rạng rỡ", m_spots:"Đốm nâu & màu da", m_lines:"Nếp nhăn nhỏ", m_firm:"Độ săn chắc", m_pores:"Lỗ chân lông", m_hydra:"Độ ẩm", m_calm:"Độ dịu da",
-  types:{oily:"Da dầu",combo:"Da hỗn hợp",normal:"Da thường",dry:"Da khô",sensitive:"Da nhạy cảm"}, typeLab:"Loại da",
-  why:{bright:"Da có dấu hiệu xỉn màu / không đều màu",sun:"Tiếp xúc nhiều với ánh nắng hằng ngày",firm:"Quan tâm đến nếp nhăn & độ đàn hồi",age:"Giai đoạn da cần chăm sóc độ săn chắc",dry:"Da / cơ thể có xu hướng khô",ac:"Ở trong phòng máy lạnh nhiều giờ",calm:"Da dễ ửng đỏ — cần dưỡng ẩm & củng cố hàng rào da",scan:p=>`AI Scan: “${p}” là chỉ số cần ưu tiên`}
+  typeLab:"Mã da",
+  why:{bright:"Da có dấu hiệu xỉn màu / không đều màu",sun:"Tiếp xúc nhiều với ánh nắng hằng ngày",firm:"Quan tâm đến nếp nhăn & độ đàn hồi",age:"Giai đoạn da cần chăm sóc độ săn chắc",dry:"Da / cơ thể có xu hướng khô",ac:"Ở trong phòng máy lạnh nhiều giờ",calm:"Da dễ ửng đỏ — cần dưỡng ẩm & củng cố hàng rào da",scan:p=>`AI Scan: “${p}” là chỉ số cần ưu tiên`},
+  viewRes:"Kết quả", viewMap:"Bản đồ vùng da",
+  zones:{1:"Trán",2:"Má",3:"Má",4:"Mũi",5:"Cằm"}, zoneIssue:{shine:"Bóng dầu",red:"Ửng đỏ",spots:"Đốm nâu",pores:"Lỗ chân lông",lines:"Nếp nhăn"}, zoneGood:"Ổn định",
+  zoneNote:"Bản đồ hiển thị vị trí đốm nâu, ửng đỏ, lỗ chân lông, nếp nhăn và vùng bóng dầu phát hiện trên ảnh. Tùy chất lượng camera, lỗ chân lông và nếp nhăn có thể chỉ được nhận diện một phần. Bảng trên là điểm đo theo từng vùng (càng cao càng tốt); trán là vùng tham chiếu để đo ửng đỏ nên không có điểm ửng đỏ.",
+  layerAll:"Tất cả", pdfBtn:"Tải báo cáo PDF", pdfWait:"Đang tạo PDF…", pdfErr:"Không tạo được PDF. Vui lòng thử lại.",
+  pdfTitle:"Báo cáo phân tích da tổng hợp", pdfDate:"Ngày phân tích", pdfLocal:"Báo cáo được tạo ngay trên thiết bị của bạn; ảnh khuôn mặt không được gửi lên máy chủ.",
+  codeTag:"Mã da của bạn",
+  codeCam:"4 trục dựa trên hệ phân loại da Baumann, kết hợp số đo từ ảnh và câu trả lời của bạn.",
+  codeQuiz:"Mã da được xác định từ câu trả lời. Quét khuôn mặt để đo độ dầu, ửng đỏ, đốm nâu và nếp nhăn trực tiếp từ ảnh.",
+  shareCode:(c,n)=>`Mã da của mình là ${c} · ${n}. `,
+  wxTitle:"Thời tiết làn da hôm nay",
+  wxRetry:"Thử lại", wxHere:"Vị trí hiện tại",
+  wxLoading:"Đang lấy thời tiết tại vị trí của bạn…", wxErr:"Không lấy được dữ liệu thời tiết. Vui lòng thử lại.", wxGeoErr:"Không truy cập được vị trí. Hãy cho phép truy cập vị trí trong trình duyệt rồi thử lại.",
+  wxNote:"Vị trí chỉ dùng để lấy dữ liệu thời tiết (làm tròn ~1 km) và không được lưu. Dữ liệu: Open-Meteo, BigDataCloud.",
+  wxHum:"Độ ẩm", uvLv:["thấp","trung bình","cao","rất cao","cực cao"],
+  wxHead:{uv:"Ngày cần chắn nắng kỹ",air:"Ngày bụi mịn",dry:"Ngày da khát nước",humid:"Ngày dễ bóng dầu",calm:"Ngày da dễ chịu"},
+  wxTip:{
+    uvRide:u=>`UV hôm nay lên tới ${u}. Thoa SPF 50+ trước khi đi xe máy và thoa lại vào buổi trưa — che mặt và tay khi di chuyển.`,
+    uvHigh:u=>`UV rất cao (${u}). Thoa SPF 50+ buổi sáng, thoa lại mỗi 2 giờ khi ở ngoài trời.`,
+    uvMid:u=>`UV cao nhất ${u}. Thoa SPF 30+ mỗi sáng là đủ cho một ngày bình thường.`,
+    uvLow:u=>`UV thấp (${u}). Hôm nay chỉ cần kem chống nắng nhẹ.`,
+    pSun:"Da loại P dễ sạm sau khi đi nắng — tối nay chăm sóc tông da với Brightening Essence.",
+    airBad:a=>`Chất lượng không khí kém (AQI ${a}). Tối nay hãy làm sạch hai bước để loại bỏ bụi mịn.`,
+    airMid:a=>`Không khí không tốt cho nhóm nhạy cảm (AQI ${a}). Tối nay hãy rửa mặt thật kỹ.`,
+    airS:"Da loại S dễ phản ứng với bụi — hôm nay tạm ngưng tẩy tế bào chết và rửa mặt nhẹ nhàng.",
+    humO:h=>`Nóng ẩm (${h}%). Da loại O nhanh đổ dầu — thoa lớp mỏng và dùng giấy thấm dầu vào buổi trưa.`,
+    hum:h=>`Trời ẩm (${h}%). Một lớp gel dưỡng ẩm nhẹ là đủ.`,
+    dry:h=>`Không khí khô (${h}%). Da mất nước nhanh — dưỡng ẩm nhiều lớp và thoa Hand & Body Cream sau khi rửa tay.`,
+    ac:"Ngồi máy lạnh hơn 8 giờ làm da khô — hãy dưỡng ẩm lại vào buổi chiều."}
 },
 en:{
   tag:"AI Skin Lab · LUXBANO",
@@ -599,8 +694,36 @@ en:{
   nextCustomer:"Next customer", restart:"Start over",
   disclaimer:"Results are cosmetic skincare guidance only, not a medical diagnosis. For unusual skin conditions, please consult a dermatologist.",
   m_radiance:"Radiance", m_spots:"Spots & tone", m_lines:"Fine lines", m_firm:"Firmness", m_pores:"Pores", m_hydra:"Hydration", m_calm:"Calmness",
-  types:{oily:"Oily skin",combo:"Combination skin",normal:"Normal skin",dry:"Dry skin",sensitive:"Sensitive skin"}, typeLab:"Skin type",
-  why:{bright:"Signs of dullness / uneven tone",sun:"High daily sun exposure",firm:"You care about lines & elasticity",age:"A stage where firmness care matters",dry:"Skin / body tends to be dry",ac:"Many hours in air-conditioning",calm:"Skin reddens easily — moisture & barrier care help",scan:p=>`AI Scan: “${p}” is a priority`}
+  typeLab:"Skin code",
+  why:{bright:"Signs of dullness / uneven tone",sun:"High daily sun exposure",firm:"You care about lines & elasticity",age:"A stage where firmness care matters",dry:"Skin / body tends to be dry",ac:"Many hours in air-conditioning",calm:"Skin reddens easily — moisture & barrier care help",scan:p=>`AI Scan: “${p}” is a priority`},
+  viewRes:"Analysis", viewMap:"Zone map",
+  zones:{1:"Forehead",2:"Cheek",3:"Cheek",4:"Nose",5:"Chin"}, zoneIssue:{shine:"Shine",red:"Redness",spots:"Spots",pores:"Pores",lines:"Lines"}, zoneGood:"Balanced",
+  zoneNote:"The map shows where spots, redness, pores, lines and shine were detected on your photo. Depending on camera quality, pores and lines may be only partly detected. The table above scores each zone (higher is better); the forehead is the redness reference, so it has no redness score.",
+  layerAll:"All", pdfBtn:"Download PDF report", pdfWait:"Creating PDF…", pdfErr:"Couldn't create the PDF. Please try again.",
+  pdfTitle:"Comprehensive Skin Analysis Report", pdfDate:"Analysis date", pdfLocal:"This report was created on your device; your face photo was not sent to any server.",
+  codeTag:"Your skin code",
+  codeCam:"Four axes modeled on the Baumann skin typing system, combining photo measurements with your answers.",
+  codeQuiz:"Based on your answers. Scan your face to measure oil, redness, spots and lines directly from your photo.",
+  shareCode:(c,n)=>`My skin code is ${c} · ${n}. `,
+  wxTitle:"Today's skin weather",
+  wxRetry:"Try again", wxHere:"Your location",
+  wxLoading:"Fetching the weather where you are…", wxErr:"Couldn't get weather data. Please try again.", wxGeoErr:"Location unavailable. Allow location access in your browser and try again.",
+  wxNote:"Your location is only used to fetch weather (rounded to ~1 km) and is not stored. Data: Open-Meteo, BigDataCloud.",
+  wxHum:"Humidity", uvLv:["low","moderate","high","very high","extreme"],
+  wxHead:{uv:"Shield-up day",air:"Dusty air day",dry:"Thirsty skin day",humid:"Sticky, shiny day",calm:"Easy skin day"},
+  wxTip:{
+    uvRide:u=>`UV peaks at ${u} today. Apply SPF 50+ before you ride and reapply at lunch — cover your face and arms on the motorbike.`,
+    uvHigh:u=>`Very high UV (${u}). SPF 50+ in the morning, reapply every 2 hours when outdoors.`,
+    uvMid:u=>`UV peaks at ${u}. SPF 30+ every morning is enough for a normal day.`,
+    uvLow:u=>`Low UV (${u}). A light sunscreen is enough today.`,
+    pSun:"Your P type marks easily after sun — care for your tone tonight with Brightening Essence.",
+    airBad:a=>`Air quality is unhealthy (AQI ${a}). Double-cleanse tonight to remove fine dust.`,
+    airMid:a=>`Air is unhealthy for sensitive groups (AQI ${a}). Cleanse thoroughly tonight.`,
+    airS:"Your S skin can react to dust — skip scrubs today and keep cleansing gentle.",
+    humO:h=>`Hot and humid (${h}%). Oil builds fast on O skin — use light layers and blot at midday.`,
+    hum:h=>`Humid day (${h}%). A light gel moisturizer is enough.`,
+    dry:h=>`Dry air (${h}%). Skin loses moisture fast — layer moisturizer and use Hand & Body Cream after washing your hands.`,
+    ac:"8+ hours in air-conditioning dries skin — re-moisturize in the afternoon."}
 },
 ko:{
   tag:"AI Skin Lab · LUXBANO",
@@ -652,8 +775,36 @@ ko:{
   nextCustomer:"다음 고객", restart:"처음부터 다시",
   disclaimer:"본 결과는 화장품 스킨케어 참고용이며 의학적 진단이 아닙니다. 피부 이상이 있는 경우 피부과 전문의와 상담하세요.",
   m_radiance:"광채", m_spots:"잡티 · 톤", m_lines:"잔주름", m_firm:"탄력", m_pores:"모공", m_hydra:"수분", m_calm:"진정도",
-  types:{oily:"지성 피부",combo:"복합성 피부",normal:"중성 피부",dry:"건성 피부",sensitive:"민감성 피부"}, typeLab:"피부 타입",
-  why:{bright:"피부가 칙칙하거나 톤이 고르지 않아요",sun:"일상 자외선 노출이 많아요",firm:"주름 · 탄력 고민이 있어요",age:"탄력 관리가 중요해지는 시기예요",dry:"피부 · 바디가 건조한 편이에요",ac:"에어컨 실내에 오래 머물러요",calm:"쉽게 붉어지는 편 — 보습 · 장벽 케어가 도움돼요",scan:p=>`AI 스캔: ‘${p}’ 우선 관리 필요`}
+  typeLab:"피부 코드",
+  why:{bright:"피부가 칙칙하거나 톤이 고르지 않아요",sun:"일상 자외선 노출이 많아요",firm:"주름 · 탄력 고민이 있어요",age:"탄력 관리가 중요해지는 시기예요",dry:"피부 · 바디가 건조한 편이에요",ac:"에어컨 실내에 오래 머물러요",calm:"쉽게 붉어지는 편 — 보습 · 장벽 케어가 도움돼요",scan:p=>`AI 스캔: ‘${p}’ 우선 관리 필요`},
+  viewRes:"분석 결과", viewMap:"존 맵",
+  zones:{1:"이마",2:"볼",3:"볼",4:"코",5:"턱"}, zoneIssue:{shine:"유분",red:"붉은기",spots:"잡티",pores:"모공",lines:"주름"}, zoneGood:"양호",
+  zoneNote:"사진에서 감지한 잡티 · 붉은기 · 모공 · 주름 · 유분의 위치를 표시해요. 카메라 화질에 따라 모공과 주름은 일부만 잡힐 수 있어요. 위 표는 영역별 측정 점수(높을수록 좋음)이며, 이마는 붉은기 측정의 기준 영역이라 붉은기 점수가 없어요.",
+  layerAll:"전체", pdfBtn:"종합 결과지 PDF 다운로드", pdfWait:"PDF 만드는 중…", pdfErr:"PDF를 만들지 못했어요. 다시 시도해 주세요.",
+  pdfTitle:"종합 피부 분석 결과지", pdfDate:"분석 일시", pdfLocal:"이 결과지는 기기 안에서 만들어졌으며, 얼굴 사진은 서버로 전송되지 않았어요.",
+  codeTag:"나의 피부 코드",
+  codeCam:"Baumann 피부 타입 체계의 4개 축을 바탕으로 사진 측정값과 설문 답변을 함께 반영했어요.",
+  codeQuiz:"설문 답변으로 정한 코드예요. 얼굴을 스캔하면 유분 · 붉은기 · 잡티 · 주름을 사진에서 직접 측정해 반영해요.",
+  shareCode:(c,n)=>`내 피부 코드는 ${c} · ${n}. `,
+  wxTitle:"오늘의 피부 날씨",
+  wxRetry:"다시 시도", wxHere:"현재 위치",
+  wxLoading:"현재 위치의 날씨를 불러오는 중…", wxErr:"날씨 정보를 가져오지 못했어요. 다시 시도해 주세요.", wxGeoErr:"위치를 확인할 수 없어요. 브라우저에서 위치 권한을 허용한 뒤 다시 시도해 주세요.",
+  wxNote:"위치는 날씨 조회에만 쓰이며(약 1km 단위로 반올림) 저장하지 않아요. 데이터: Open-Meteo, BigDataCloud.",
+  wxHum:"습도", uvLv:["낮음","보통","높음","매우 높음","위험"],
+  wxHead:{uv:"자외선 방어가 필요한 날",air:"미세먼지 주의하는 날",dry:"피부가 목마른 날",humid:"번들거리기 쉬운 날",calm:"피부가 편안한 날"},
+  wxTip:{
+    uvRide:u=>`오늘 자외선 최고 ${u}. 오토바이 타기 전 SPF 50+를 바르고 점심에 덧바르세요. 이동 중엔 얼굴과 팔을 가리는 게 좋아요.`,
+    uvHigh:u=>`자외선이 매우 강해요(${u}). 아침에 SPF 50+, 야외에선 2시간마다 덧바르세요.`,
+    uvMid:u=>`자외선 최고 ${u}. 평소 일과라면 아침에 SPF 30+로 충분해요.`,
+    uvLow:u=>`자외선이 약해요(${u}). 오늘은 가벼운 선크림이면 충분해요.`,
+    pSun:"P 타입은 햇빛을 받으면 잡티가 쉽게 생겨요. 오늘 밤 브라이트닝 에센스로 톤을 관리하세요.",
+    airBad:a=>`대기질이 나빠요(AQI ${a}). 오늘 밤엔 이중 세안으로 미세먼지를 씻어내세요.`,
+    airMid:a=>`민감군에게 나쁜 대기질이에요(AQI ${a}). 저녁 세안을 꼼꼼히 하세요.`,
+    airS:"S 타입은 먼지에 예민하게 반응할 수 있어요. 오늘은 스크럽을 쉬고 순하게 세안하세요.",
+    humO:h=>`덥고 습해요(${h}%). O 타입은 유분이 빨리 올라와요. 얇게 바르고 낮에 기름종이로 정리하세요.`,
+    hum:h=>`습한 날이에요(${h}%). 가벼운 젤 보습제면 충분해요.`,
+    dry:h=>`공기가 건조해요(${h}%). 보습제를 겹쳐 바르고, 손을 씻은 뒤엔 핸드 & 바디 크림을 바르세요.`,
+    ac:"에어컨 실내 8시간 이상은 피부를 건조하게 해요. 오후에 보습을 한 번 더 하세요."}
 }};
 T.vi.formulas="3 công thức LUXBANO"; T.en.formulas="3 LUXBANO formulas"; T.ko.formulas="LUXBANO 3가지 포뮬러";
 const PTAG={bright:{vi:"Tông da · Rạng rỡ",en:"Tone · Radiance",ko:"피부톤 · 광채"},
@@ -714,6 +865,36 @@ const PRODUCTS = {
    desc:{vi:"Cấp ẩm sâu, củng cố hàng rào da và cho cảm giác mềm mịn cho tay & cơ thể.",en:"Deep moisture, barrier support and a soft, smooth feel for hands & body.",ko:"건조한 피부를 촉촉하고 부드럽게. 깊은 보습 · 피부 장벽 강화."}}
 };
 
+/* Skin code — four axes modeled on the Baumann skin type system; each axis value is 0–100 toward its first letter */
+const AXES = [["O","D"],["S","R"],["P","N"],["W","T"]];
+const POLE = {
+ O:{n:{vi:"Da dầu",en:"Oily",ko:"지성"}, tip:{vi:"Da tiết nhiều dầu, nhất là vùng chữ T — hợp với kết cấu mỏng nhẹ, gốc nước.",en:"Plenty of oil, especially in the T-zone — light, water-based textures suit you.",ko:"T존을 중심으로 유분이 많아요. 가볍고 산뜻한 수분 제형이 잘 맞아요."}},
+ D:{n:{vi:"Da khô",en:"Dry",ko:"건성"}, tip:{vi:"Da ít dầu và mất nước nhanh — dưỡng ẩm nhiều lớp rồi khóa ẩm lại.",en:"Low on oil and loses moisture fast — layer hydration and lock it in.",ko:"유분이 적고 수분이 빨리 날아가요. 보습을 겹겹이 바르고 크림으로 마무리하세요."}},
+ S:{n:{vi:"Nhạy cảm",en:"Sensitive",ko:"민감"}, tip:{vi:"Da dễ ửng đỏ khi bị kích ứng — hãy thử từng sản phẩm mới một.",en:"Reacts easily with redness — introduce new products one at a time.",ko:"자극을 받으면 쉽게 붉어져요. 새 제품은 하나씩 테스트하며 들이세요."}},
+ R:{n:{vi:"Khỏe",en:"Resistant",ko:"저항"}, tip:{vi:"Da ít khi kích ứng — hầu hết kết cấu và công thức đều phù hợp.",en:"Rarely reacts — most textures and formulas are fine for you.",ko:"자극에 강한 편이라 대부분의 제형을 편하게 쓸 수 있어요."}},
+ P:{n:{vi:"Dễ sạm màu",en:"Pigmented",ko:"색소"}, tip:{vi:"Dễ hình thành đốm nâu và không đều màu — chống nắng mỗi ngày là bắt buộc.",en:"Dark spots and uneven tone form easily — daily sunscreen is a must.",ko:"잡티와 톤 불균형이 쉽게 생겨요. 매일 자외선 차단은 필수예요."}},
+ N:{n:{vi:"Đều màu",en:"Non-pigmented",ko:"비색소"}, tip:{vi:"Màu da khá đều — duy trì bằng kem chống nắng mỗi ngày.",en:"Your tone stays fairly even — keep it that way with sunscreen.",ko:"피부 톤이 비교적 고른 편이에요. 자외선 차단으로 지금 상태를 지키세요."}},
+ W:{n:{vi:"Dễ nhăn",en:"Wrinkle-prone",ko:"주름"}, tip:{vi:"Nếp nhăn và chảy xệ dễ xuất hiện — chăm sóc độ săn chắc đều đặn sẽ thấy khác biệt.",en:"Fine lines and loss of firmness show more easily — regular firming care pays off.",ko:"잔주름과 탄력 저하가 쉽게 나타나요. 탄력 케어를 꾸준히 하면 효과를 보기 좋아요."}},
+ T:{n:{vi:"Săn chắc",en:"Tight",ko:"탄탄"}, tip:{vi:"Da giữ độ săn chắc tốt — hiện tại chỉ cần chăm sóc phòng ngừa.",en:"Holds its firmness well — prevention is enough for now.",ko:"탄력이 잘 유지되고 있어요. 지금은 예방 관리로 충분해요."}}
+};
+const CODE_NAME = {
+ ORNT:{vi:"Giọt sương mai long lanh",en:"Dewy Morning Drop",ko:"촉촉한 아침이슬"},
+ ORNW:{vi:"Cây đa vững chãi",en:"Steadfast Banyan",ko:"듬직한 반얀나무"},
+ ORPT:{vi:"Bãi biển đầy nắng",en:"Sun-kissed Beach",ko:"햇살 머금은 해변"},
+ ORPW:{vi:"Trưa Sài Gòn rực nắng",en:"Blazing Saigon Noon",ko:"뜨거운 사이공 한낮"},
+ OSNT:{vi:"Sen hồng e ấp",en:"Blushing Pink Lotus",ko:"수줍은 분홍 연꽃"},
+ OSNW:{vi:"Hoa nhài dịu dàng",en:"Delicate Jasmine",ko:"섬세한 재스민"},
+ OSPT:{vi:"Thanh long cá tính",en:"Bold Dragon Fruit",ko:"강렬한 용과"},
+ OSPW:{vi:"Phượng đỏ nồng nàn",en:"Passionate Phoenix Flower",ko:"정열의 봉황목 꽃"},
+ DRNT:{vi:"Sứ trắng mịn màng",en:"Smooth White Porcelain",ko:"매끈한 백자"},
+ DRNW:{vi:"Lụa Hà Đông óng ả",en:"Luminous Silk",ko:"빛이 나는 실크"},
+ DRPT:{vi:"Bánh tráng giòn tan",en:"Crispy Rice Paper",ko:"바삭한 라이스페이퍼"},
+ DRPW:{vi:"Lá thu trầm tư",en:"Pensive Autumn Leaf",ko:"사색하는 가을 낙엽"},
+ DSNT:{vi:"Hoa đào mong manh",en:"Tender Peach Blossom",ko:"여린 복숭아꽃"},
+ DSNW:{vi:"Đèn lồng lung linh",en:"Softly Glowing Lantern",ko:"은은한 종이 등불"},
+ DSPT:{vi:"Hoa giấy kiên cường",en:"Brave Bougainvillea",ko:"씩씩한 부겐빌레아"},
+ DSPW:{vi:"Hoa mai vàng kiêu sa",en:"Precious Golden Mai",ko:"귀한 황금 매화"}
+};
 const METRICS = ["radiance","spots","lines","firm","pores","hydra","calm"];
 /* MediaPipe landmark index per callout + fallback normalized position */
 const CALL = {
@@ -743,7 +924,7 @@ const S = {
   src: (params.get("src")||"direct").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20) || "direct",
   booth: params.get("mode")==="booth",
   qi:0, answers:{}, stream:null, pts:null, img:null, shotURL:null, result:null,
-  landmarker:null, lmLoading:null, lmMode:null, scanT0:0, lostT:0, frame:0, lightOK:true
+  landmarker:null, lmLoading:null, lmMode:null, scanT0:0, lostT:0, frame:0, lightOK:true, wx:null, view:"res", layers:[]
 };
 function pickLang(){
   const p=params.get("lang"); if (p && T[p]) return p;
@@ -1051,7 +1232,7 @@ function analyseImage(cv,pts,aiAvailable){
   // dark spots: pixels clearly darker than surrounding skin, grouped into blobs
   const lm=boxMean(L,skin,W,H,Math.round(.03*fw)), cand=new Uint8Array(N);
   for (let i=0;i<N;i++) if (skin[i]&&reg[i]<6&&L[i]-lm[i]<-5) cand[i]=1;
-  const spots=[], stack=new Int32Array(N), maxA=.002*fw*fw; let spotPx=0;
+  const spots=[], stack=new Int32Array(N), comp=new Int32Array(N), maxA=.002*fw*fw; let spotPx=0;
   for (let i=0;i<N;i++){ if (cand[i]!==1) continue;
     let sp=0,n=0,sx=0,sy=0,dep=0; stack[sp++]=i; cand[i]=2;
     while (sp){ const j=stack[--sp], jx=j%W, jy=(j/W)|0; n++; sx+=jx; sy+=jy; dep+=lm[j]-L[j];
@@ -1082,6 +1263,62 @@ function analyseImage(cv,pts,aiAvailable){
   for (let i=0;i<N;i++){ const r=reg[i]; if (!skin[i]||r<2||r>5) continue; redBase++; if (A[i]>refA+6){ red[i]=1; redN++; } }
   const redPct=redN/(redBase||1)*100;
 
+  // detail layers for the zone map, detected over the whole face (oval minus eyes, brows, lips) rather than the scoring regions
+  const face=new Uint8Array(N), inner=new Uint8Array(N), poly=(idx,k,val,face)=>{
+    const ps=idx.map(P), cx=ps.reduce((s,p)=>s+p[0],0)/ps.length, cy=ps.reduce((s,p)=>s+p[1],0)/ps.length, [kx,ky]=k.length?k:[k,k], q=ps.map(([x,y])=>[cx+(x-cx)*kx,cy+(y-cy)*ky]);
+    const ys=q.map(p=>p[1]);
+    for (let y=Math.max(0,Math.floor(Math.min(...ys)));y<=Math.min(H-1,Math.ceil(Math.max(...ys)));y++){ const xs=[];
+      for (let j=0;j<q.length;j++){ const a=q[j], b=q[(j+1)%q.length]; if ((a[1]<=y)!==(b[1]<=y)) xs.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0])); }
+      xs.sort((a,b)=>a-b);
+      for (let j=0;j+1<xs.length;j+=2) for (let x=Math.max(0,Math.ceil(xs[j]));x<=Math.min(W-1,Math.floor(xs[j+1]));x++) face[y*W+x]=val; } };
+  if (pts){
+    const oval=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+    poly(oval,.93,1,face); poly(oval,.84,1,inner); // inner: away from the jaw / face contour, whose shadows read as lines
+    for (const m of [face,inner]){
+      for (const e of [[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246],[263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466]]) poly(e,[1.6,3.2],0,m);
+      for (const e of [[70,63,105,66,107,55,65,52,53,46],[300,293,334,296,336,285,295,282,283,276]]) poly(e,1.35,0,m);
+      poly([61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185],1.15,0,m); }
+  } else for (let i=0;i<N;i++) if (reg[i]>0&&reg[i]<6) face[i]=inner[i]=1;
+  const noseZ=new Uint8Array(N); { const [,[cx,cy],rx,ry]=REG[1]; // nose sides and nostrils cast shadows that read as lines / spots
+    for (let y=0;y<H;y++) for (let px=0;px<W;px++){ const dx=(px-cx)/(rx*2.4), dy=(y-cy)/(ry*1.6); if (dx*dx+dy*dy<=1) noseZ[y*W+px]=1; } }
+  const mouthY=Math.min(P(61)[1],P(291)[1]); // smile and jaw contours below this read as lines
+  const fs=new Uint8Array(N); let faceN=0;
+  for (let i=0;i<N;i++) if (face[i] && Math.abs(A[i]-mA)<14 && Math.abs(B[i]-mB)<16 && L[i]>mL-30 && L[i]<mL+20){ fs[i]=1; faceN++; }
+  const fLm=boxMean(L,fs,W,H,Math.round(.03*fw)), fL0=boxMean(L,fs,W,H,2), fG=boxMean(L,fs,W,H,1), fAm=boxMean(A,fs,W,H,Math.round(.05*fw)), fAw=boxMean(A,fs,W,H,Math.round(.2*fw));
+  const blobs=(cand,keep,out)=>{ let cnt=0;
+    for (let i=0;i<N;i++){ if (cand[i]!==1) continue;
+      let sp=0,n=0,x0=W,x1=0,y0=H,y1=0; stack[sp++]=i; cand[i]=2;
+      while (sp){ const j=stack[--sp], jx=j%W, jy=(j/W)|0; comp[n++]=j; if (jx<x0)x0=jx; if (jx>x1)x1=jx; if (jy<y0)y0=jy; if (jy>y1)y1=jy;
+        for (const k of [j-1,j+1,j-W,j+W,j-W-1,j-W+1,j+W-1,j+W+1]) if (cand[k]===1){ cand[k]=2; stack[sp++]=k; } }
+      if (keep(n,x1-x0+1,y1-y0+1)){ cnt++; for (let k=0;k<n;k++) out[comp[k]]=1; } }
+    return cnt; };
+  const K=3, sC=new Uint8Array(N), lC=new Uint8Array(N), rC=new Uint8Array(N), spotL=new Uint8Array(N), lineM=new Uint8Array(N), shineL=new Uint8Array(N), pores=[];
+  let redL=0, shineN2=0;
+  for (let i=K*W+K;i<N-K*W-K;i++){ if (!face[i]) continue;
+    if (L[i]>mL+14 && Math.hypot(A[i],B[i])<.8*mC){ shineL[i]=1; shineN2++; }
+    if (!fs[i]) continue;
+    if (!noseZ[i] && L[i]-fLm[i]<-6) sC[i]=1;
+    if (((A[i]>fAm[i]+3.5 && A[i]>mA+3) || (A[i]>mA+7 && A[i]>fAw[i]+3)) && L[i]>fLm[i]-4) rC[i]=1; // small blotches, or flushing beyond the side-to-side lighting tint
+    if (inner[i] && !noseZ[i] && i<mouthY*W && fs[i-K*W] && fs[i+K*W] && fs[i-K] && fs[i+K]){
+      const g=fG[i], v=Math.max((fG[i-K*W]+fG[i+K*W])/2-g, (fG[i-K]+fG[i+K])/2-g, (fG[i-K*W-K]+fG[i+K*W+K])/2-g, (fG[i-K*W+K]+fG[i+K*W-K])/2-g);
+      if (v>1.8) lC[i]=1; }
+    const l=L[i];
+    if (l<fL0[i]-1.6 && l<=L[i-1]&&l<=L[i+1]&&l<=L[i-W]&&l<=L[i+W]&&l<=L[i-W-1]&&l<=L[i-W+1]&&l<=L[i+W-1]&&l<=L[i+W+1]) pores.push(i);
+  }
+  const spotN=blobs(sC,(n,bw,bh)=>n>=4 && n<=maxA && Math.max(bw,bh)<2.2*Math.min(bw,bh)+2 && n/(bw*bh)>.35, spotL);
+  const lineN=blobs(lC,(n,bw,bh)=>Math.max(bw,bh)>=.03*fw && n/(bw*bh)<.45, lineM);
+  const redS=boxMean(rC,fs,W,H,2); for (let i=0;i<N;i++) if (redS[i]>.5&&fs[i]) redL++;
+  const poreL=pores.filter(i=>!spotL[i]&&!lineM[i]);
+
+  // per-zone shine / redness / spots for the zone map (forehead is the redness reference, so it has none)
+  const zs=[0,1,2,3,4,5].map(()=>({n:0,sk:0,sh:0,rd:0,sp:0}));
+  for (let i=0;i<N;i++){ const r=reg[i]; if (!r||r>5) continue; const z=zs[r]; z.n++;
+    if (L[i]>mL+14 && Math.hypot(A[i],B[i])<.8*mC) z.sh++;
+    if (skin[i]){ z.sk++; if (red[i]) z.rd++; } }
+  spots.forEach(([sx,sy,r])=>{ const z=reg[(sy|0)*W+(sx|0)]; if (z&&z<6) zs[z].sp+=Math.PI*r*r; });
+  const zones=REG.filter(g=>g[0]<6).map(([id,[cx,cy],rx,ry])=>{ const z=zs[id];
+    return {id, cx, cy, rx, ry, rot:th*180/Math.PI, shine:z.sh/(z.n||1)*100, red:id===1?null:z.rd/(z.sk||1)*100, spots:z.sp/(z.sk||1)*100}; });
+
   const raw={spots:spotPx/(skinN||1)*100, mottle, red:redPct+Math.max(0,median(cA)-refA)*1.5,
              texture:tx/(tn||1), shine:shineN/(tz||1)*100, lines};
   const s=k=>toScore(raw[k],SCORE_CAL[k]);
@@ -1093,8 +1330,19 @@ function analyseImage(cv,pts,aiAvailable){
   ox.putImageData(od,0,0); ox.lineWidth=2; ox.strokeStyle="rgba(255,214,120,.95)";
   spots.sort((a,b)=>b[2]*b[3]-a[2]*a[3]).slice(0,80).forEach(([sx,sy,r])=>{ ox.beginPath(); ox.arc(sx,sy,r+4,0,6.283); ox.stroke(); });
 
+  const layer=(paint,n)=>{ const c=document.createElement("canvas"); c.width=W; c.height=H; const cx=c.getContext("2d"), id=cx.createImageData(W,H);
+    paint(cx,id.data); return {url:c.toDataURL("image/png"), n}; };
+  const fill=(mask,rgba,thick)=>(cx,px)=>{ for (let i=0;i<N;i++) if (mask(i)){ px.set(rgba,i*4); if (thick){ px.set(rgba,(i+1)*4); px.set(rgba,(i+W)*4); } } cx.putImageData(new ImageData(px,W,H),0,0); };
+  const layers={
+    spots:layer(fill(i=>spotL[i],[105,55,20,225]), spotN),
+    red:layer(fill(i=>redS[i]>.5&&fs[i],[240,65,55,190]), Math.round(redL/(faceN||1)*100)),
+    pores:layer((cx)=>{ cx.fillStyle="rgba(130,200,40,.95)"; poreL.forEach(i=>{ cx.beginPath(); cx.arc(i%W,(i/W)|0,1.6,0,6.283); cx.fill(); }); }, poreL.length),
+    lines:layer(fill(i=>lineM[i],[50,80,255,235],1), lineN),
+    shine:layer(fill(i=>shineL[i],[90,200,255,170]), Math.round(shineN2/(faceN||1)*100))
+  };
+
   return {ok:true, meanL:gs/(gn||1), m, raw,
-          ev:{ov:o.toDataURL("image/png"), spots:spots.length, red:Math.round(redPct), shine:Math.round(raw.shine)}};
+          ev:{ov:o.toDataURL("image/png"), spots:spots.length, red:Math.round(redPct), shine:Math.round(raw.shine), zones, layers}};
 }
 
 /* ============================================================
@@ -1128,6 +1376,12 @@ function nextQ(){
   if (S.qi<QUIZ.length-1){ S.qi++; renderQ(); } else { track("quiz_complete",{answers:S.answers}); runAnalysis(); }
 }
 $("#qnext").onclick=nextQ;
+$("#viewTabs").onclick=e=>{ const b=e.target.closest("[data-view]"); if (!b||b.dataset.view===S.view) return; S.view=b.dataset.view; renderResult(false); track("result_view",{to:S.view}); };
+$("#layerTabs").onclick=e=>{ const b=e.target.closest("[data-layer]"); if (!b) return;
+  const k=b.dataset.layer, on=S.layers.includes(k);
+  S.layers=k==="all"?[]:on?S.layers.filter(x=>x!==k):[...S.layers,k];
+  if (S.layers.length===LAYERS.length) S.layers=[]; // every layer picked is the same as all
+  renderResult(false); track("map_layer",{layers:S.layers.join(",")||"all"}); };
 $("#qback").onclick=()=>{ if (S.qi>0){ S.qi--; renderQ(); } else show("s-cam"); };
 
 /* ============================================================
@@ -1150,6 +1404,12 @@ function computeResult(){
   METRICS.forEach(k=>{ const iv=has?S.img.m[k]:undefined, w=iv!=null?IMG_W[k]||0:0; src[k]=w>0;
     m[k]=clamp(w? iv*w+qz[k]*(1-w) : qz[k], 10, 98); });
   const overall=clamp(METRICS.reduce((s,k)=>s+m[k],0)/METRICS.length, 10, 98);
+  // skin code: O/D from the oil + post-cleanse answers (and measured T-zone shine); S/R, P/N, W/T from the blended metrics, pivot 65
+  const ci=(S.answers.cleanse||[])[0], clH=ci!=null?QUIZ.find(q=>q.id==="cleanse").opts[ci].n.hydra:45;
+  const oilQ=50+(need.oil-40)*.8-(clH-45)*.5, shine=has&&S.img.raw?Math.min(100,Math.max(0,(S.img.raw.shine-.5)/7.5*100)):null;
+  const lean=v=>clamp(50+(65-v)*1.5,3,97);
+  const ax={O:clamp(shine!=null?oilQ*.6+shine*.4:oilQ,3,97), S:lean(m.calm), P:lean(m.spots), W:lean((m.lines+m.firm)/2)};
+  const code=AXES.map(([a,b])=>ax[a]>=50?a:b).join("");
   const sorted=[...METRICS].sort((a,b)=>m[b]-m[a]);
   if (has){ if ((m.radiance+m.spots)/2<60) flags.bright=1; if ((m.lines+m.firm)/2<60) flags.firm=1; }
   const score={
@@ -1166,7 +1426,7 @@ function computeResult(){
     body:[flags.dry&&"dry",flags.ac&&"ac",(type==="sensitive"||flags.calm)&&"calm"].filter(Boolean)
   };
   const heroMetric={bright:m.radiance<m.spots?"radiance":"spots",firm:m.lines<m.firm?"lines":"firm",body:m.hydra<m.calm?"hydra":"calm"}[ranked[0]];
-  return {type,m,src,overall,has,strengths:sorted.slice(0,2),priorities:sorted.slice(-2).reverse(),ranked,pct,whys,heroMetric,
+  return {type,m,src,overall,has,ax,code,strengths:sorted.slice(0,2),priorities:sorted.slice(-2).reverse(),ranked,pct,whys,heroMetric,
           prioCount:METRICS.filter(k=>m[k]<60).length};
 }
 
@@ -1221,20 +1481,50 @@ function calloutSVG(R){
   });
   return out;
 }
+/* zone map: detection layers over the photo (all by default, or the one picked) */
+const LAYERS=["spots","red","pores","lines","shine"], PCT_LAYER={red:1,shine:1}, STACK=["shine","red","pores","spots","lines"];
+function mapSVG(ev){
+  const show=S.layers.length?STACK.filter(k=>S.layers.includes(k)):STACK;
+  return `<image href="${S.shotURL}" width="600" height="800" preserveAspectRatio="none"/>`+show.map(k=>`<image class="co" href="${ev.layers[k].url}" width="600" height="800" preserveAspectRatio="none"/>`).join("");
+}
+function layerTabs(ev){
+  return `<button type="button" data-layer="all" class="${S.layers.length?"":"on"}">${esc(t("layerAll"))}</button>`+LAYERS.map(k=>`<button type="button" data-layer="${k}" class="${S.layers.includes(k)?"on":""}"><i class="ly-${k}"></i>${esc(t("zoneIssue")[k])} <b>${ev.layers[k].n}${PCT_LAYER[k]?"%":""}</b></button>`).join("");
+}
+function zoneScores(z){
+  const s={shine:toScore(z.shine,SCORE_CAL.shine), red:z.red==null?null:toScore(z.red,SCORE_CAL.red), spots:toScore(z.spots,SCORE_CAL.spots)};
+  const worst=Object.keys(s).filter(k=>s[k]!=null).sort((a,b)=>s[a]-s[b])[0];
+  return {s, worst, v:s[worst]};
+}
+function zoneList(zones){
+  const cell=(k,v)=>`<span>${esc(t("zoneIssue")[k])} <b style="color:${v==null?"var(--muted)":colorFor(v)}">${v==null?"—":v}</b></span>`;
+  return zones.map(z=>{ const {s}=zoneScores(z);
+    return `<div class="zrow"><em>${esc(t("zones")[z.id])}</em>${cell("shine",s.shine)}${cell("red",s.red)}${cell("spots",s.spots)}</div>`; }).join("")+
+    `<p class="method">${esc(t("zoneNote"))}</p>`;
+}
 function renderResult(animate){
   const R=S.result, L=S.lang;
   $("#resImg").src=S.shotURL||FACE_ART;
   // without a usable photo there is nothing measured, so show no skin scores
   document.querySelectorAll(".needscan").forEach(el=>el.classList.toggle("hidden",!R.has));
   $("#noScan").classList.toggle("hidden",R.has);
-  $("#nsType").textContent=`${t("typeLab")}: ${T[L].types[R.type]}`;
-  $("#callouts").innerHTML=R.has?calloutSVG(R):"";
+  const cname=`${R.code} · ${CODE_NAME[R.code][L]}`;
+  $("#nsType").textContent=`${t("typeLab")}: ${cname}`;
+  renderCode(R); renderWx();
+  const mev=R.has&&S.img.ev&&S.img.ev.layers?S.img.ev:null, zones=mev&&mev.zones, view=mev?S.view:"res";
+  $("#viewTabs").classList.toggle("hidden",!mev);
+  $("#layerTabs").classList.toggle("hidden",view!=="map");
+  if (view==="map") $("#layerTabs").innerHTML=layerTabs(mev);
+  document.querySelectorAll("#viewTabs button").forEach(b=>b.classList.toggle("on",b.dataset.view===view));
+  $(".facecard").classList.toggle("map",view==="map");
+  $("#callouts").innerHTML=!R.has?"":view==="map"?mapSVG(mev):calloutSVG(R);
+  $("#zoneList").classList.toggle("hidden",view!=="map");
+  if (view==="map") $("#zoneList").innerHTML=zoneList(zones);
   const ev=R.has&&S.img.ev;
-  $("#evLegend").classList.toggle("hidden",!ev);
+  $("#evLegend").classList.toggle("hidden",!ev||view==="map");
   if (ev) $("#evLegend").innerHTML=`<span><i class="dsp"></i>${esc(t("evSpots")(ev.spots))}</span><span><i class="drd"></i>${esc(t("evRed")(ev.red))}</span><span><i class="dsh"></i>${esc(t("evOil")(ev.shine))}</span>`;
   $("#prioLine").innerHTML=t("prio")(Math.max(1,R.prioCount));
   $("#verdict").textContent=t("ovl")[R.overall>=80?2:R.overall>=65?1:0];
-  $("#stype").textContent=`${t("typeLab")}: ${T[L].types[R.type]}`;
+  $("#stype").textContent=`${t("typeLab")}: ${cname}`;
   const setG=()=>{ $("#gArc").style.strokeDashoffset=270.2*(1-R.overall/100); };
   if (animate){
     $("#gArc").style.strokeDashoffset=270.2; $("#gVal").textContent="0";
@@ -1282,6 +1572,143 @@ function renderResult(animate){
   const v=loadVoucher();
   if (v) showVoucher(v); else { $("#leadCard").classList.remove("hidden"); $("#voucherWrap").classList.add("hidden"); }
 }
+function renderCode(R){
+  const L=S.lang, P=[...R.code];
+  const axes=AXES.map(([a,b])=>{ const on=R.ax[a]>=50;
+    return `<div class="axis"><span class="${on?"on":""}">${a} · ${esc(POLE[a].n[L])}</span><div class="tr"><i style="left:${100-R.ax[a]}%"></i></div><span class="${on?"":"on"}">${esc(POLE[b].n[L])} · ${b}</span></div>`; }).join("");
+  $("#sCode").innerHTML=`<div class="pen">${esc(t("codeTag"))}</div>
+    <div class="code4">${P.map(c=>`<b>${c}</b>`).join("")}</div>
+    <h3>${esc(CODE_NAME[R.code][L])}</h3>
+    <div class="cmeta">${P.map(c=>esc(POLE[c].n[L])).join(" · ")}</div>
+    ${R.has?`<div class="axes">${axes}</div>`:""}
+    <ul class="ctips">${P.map(c=>`<li><b>${c}</b><span>${esc(POLE[c].tip[L])}</span></li>`).join("")}</ul>
+    <p class="cnote">${esc(t(R.has?"codeCam":"codeQuiz"))}</p>`;
+}
+
+/* ============================================================
+   Today's skin weather (Open-Meteo, no API key) — only rounded coordinates leave the device, never the photo
+   ============================================================ */
+const uvLevel=u=>t("uvLv")[u<3?0:u<6?1:u<8?2:u<11?3:4];
+function wxPlan(w,R){
+  const tw=t("wxTip"), c=R.code, sun=(S.answers.sun||[0])[0], ac=(S.answers.ac||[0])[0]===2;
+  const u=Math.round(w.uvMax), a=w.aqi, h=Math.round(w.hum), dry=h<45||w.temp<10, tips=[];
+  let head="calm", sev=0; const up=(k,s)=>{ if (s>sev){ sev=s; head=k; } };
+  if (u>=8){ tips.push(sun>=1?tw.uvRide(u):tw.uvHigh(u)); up("uv",3); }
+  else if (u>=3){ tips.push(sun===2?tw.uvRide(u):tw.uvMid(u)); up("uv",1); }
+  else tips.push(tw.uvLow(u));
+  if (c[2]==="P" && u>=3) tips.push(tw.pSun);
+  if (a>150){ tips.push(tw.airBad(a)); up("air",3); } else if (a>100){ tips.push(tw.airMid(a)); up("air",2); }
+  if (a>100 && c[1]==="S") tips.push(tw.airS);
+  if (dry){ tips.push(tw.dry(h)); up("dry",2); }
+  else if (h>=75 && w.temp>=26){ tips.push(c[0]==="O"?tw.humO(h):tw.hum(h)); up("humid",1); }
+  if (ac && !dry) tips.push(tw.ac);
+  return {head,tips,dry};
+}
+function renderWx(){
+  if (!S.result) return;
+  const box=$("#wx"), w=S.wx, note=`<p class="wnote">${esc(t("wxNote"))}</p>`;
+  if (!w){ geoWx(); return; } // ask for location as soon as the report opens
+  if (w.loading) box.innerHTML=`<p>${esc(t("wxLoading"))}</p>${note}`;
+  else if (w.err) box.innerHTML=`<p>${esc(t(w.err==="geo"?"wxGeoErr":"wxErr"))}</p><button class="btn primary" type="button" data-wx="geo">${esc(t("wxRetry"))}</button>${note}`;
+  else {
+    const plan=wxPlan(w,S.result), u=Math.round(w.uvMax);
+    const chips=[[`UV ${u} · ${uvLevel(u)}`,u>=8],[`${t("wxHum")} ${Math.round(w.hum)}%`,plan.dry],[`${Math.round(w.temp)}°C`,false]];
+    if (w.aqi!=null) chips.push([`AQI ${w.aqi}${w.pm!=null?` · PM2.5 ${Math.round(w.pm)}`:""}`,w.aqi>100]);
+    box.innerHTML=`<div class="wh">${esc(t("wxHead")[plan.head])}</div><div class="wp">${esc(w.place||t("wxHere"))}</div>
+      <div class="wchips">${chips.map(([s,hi])=>`<span${hi?' class="hi"':""}>${esc(s)}</span>`).join("")}</div>
+      <ul class="wtips">${plan.tips.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>${note}`;
+  }
+}
+function geoWx(){
+  if (!navigator.geolocation){ S.wx={err:"geo"}; renderWx(); return; }
+  S.wx={loading:1}; renderWx();
+  navigator.geolocation.getCurrentPosition(p=>loadWx(p.coords.latitude,p.coords.longitude),
+    ()=>{ S.wx={err:"geo"}; renderWx(); }, {timeout:10000, maximumAge:600000});
+}
+async function loadWx(lat,lon){
+  S.wx={loading:1}; renderWx();
+  const q=`latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}`, j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
+  try{
+    const [f,a,g]=await Promise.all([
+      j(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,relative_humidity_2m&daily=uv_index_max&timezone=auto&forecast_days=1`),
+      j(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm2_5,us_aqi`).catch(()=>null),
+      j(`https://api.bigdatacloud.net/data/reverse-geocode-client?${q}&localityLanguage=${S.lang}`).catch(()=>null)
+    ]);
+    const ac=a&&a.current||{};
+    S.wx={place:g&&(g.city||g.locality||g.principalSubdivision)||"", uvMax:f.daily.uv_index_max[0]||0,
+          hum:f.current.relative_humidity_2m, temp:f.current.temperature_2m, aqi:ac.us_aqi??null, pm:ac.pm2_5??null};
+    track("weather_loaded",{uv:Math.round(S.wx.uvMax),aqi:S.wx.aqi});
+  }catch(e){ S.wx={err:"api"}; }
+  renderWx();
+}
+$("#wx").onclick=e=>{ if (e.target.closest("[data-wx]")) geoWx(); };
+
+/* ============================================================
+   Report PDF — built on the device (html2canvas + jsPDF, loaded on demand); the photo never leaves the phone
+   ============================================================ */
+const loadScript=src=>new Promise((ok,no)=>{ const e=document.createElement("script"); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); });
+function faceImage(overlays){ // photo + overlays flattened into one image
+  const srcs=[S.shotURL,...overlays];
+  return Promise.all(srcs.map(u=>new Promise(ok=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>ok(null); im.src=u; }))).then(ims=>{
+    const c=document.createElement("canvas"); c.width=600; c.height=800; const cx=c.getContext("2d");
+    ims.forEach(im=>im&&cx.drawImage(im,0,0,600,800));
+    return c.toDataURL("image/jpeg",.9); });
+}
+async function makePDF(){
+  const btn=$("#pdfBtn"); if (btn.disabled) return; btn.disabled=true; btn.textContent=t("pdfWait");
+  const box=document.createElement("div"); box.className="rpt";
+  try{
+    if (!window.html2canvas) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if (!window.jspdf) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const R=S.result, L=S.lang, ev=R.has&&S.img.ev, now=new Date();
+    const ymd=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}`;
+    const inner=sel=>$(sel).innerHTML.replace(/ id="[^"]*"/g,"");
+    const sec=(title,html)=>`<div class="rs"><h4>${esc(title)}</h4>${html}</div>`;
+    const blocks=[];
+    const top=`<div class="rtitle"><h1>${esc(t("pdfTitle"))}</h1><p>${esc(t("pdfDate"))}: ${esc(now.toLocaleString({vi:"vi-VN",ko:"ko-KR",en:"en-GB"}[L]))} · No. SL-${ymd}-${R.code}</p></div>`;
+    const code=`<div class="glass scode">${inner("#sCode")}</div>`;
+    if (ev){
+      const shot=await faceImage(ev.ov?[ev.ov]:[]);
+      blocks.push(top+`<div class="rrow"><img src="${shot}" alt=""><div>
+          <h4 style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px">${esc(t("overall"))}</h4>
+          <div class="rbig">${R.overall}<small>/100</small></div><div class="rverd">${esc(t("ovl")[R.overall>=80?2:R.overall>=65?1:0])}</div>
+          <div class="glass mlist" style="margin-top:16px;padding:12px 16px">${inner("#mlist")}</div></div></div>`, sec(t("codeTag"),code));
+      if (ev.layers){
+        const map=await faceImage(STACK.map(k=>ev.layers[k].url));
+        const leg=LAYERS.map(k=>`<span><i class="ly-${k}"></i>${esc(t("zoneIssue")[k])} ${ev.layers[k].n}${PCT_LAYER[k]?"%":""}</span>`).join("");
+        blocks.push(sec(t("viewMap"),`<div class="rrow" style="margin-top:0"><div><img src="${map}" alt=""><div class="rleg">${leg}</div></div><div class="glass zlist" style="margin-top:0">${zoneList(ev.zones)}</div></div>`));
+      }
+    } else blocks.push(top, sec(t("codeTag"),code)+`<div class="rs"><p style="font-size:13px;color:var(--muted)">${esc(t("noScanSub"))}</p></div>`);
+    const wxOk=S.wx&&!S.wx.err&&!S.wx.loading;
+    blocks.push(sec(t("bestTitle"),inner("#bestCard")+inner("#others")), sec(t("routineTitle"),`<div class="routine">${inner("#routine")}</div>`));
+    if (wxOk) blocks.push(sec(t("wxTitle"),`<div class="glass wx">${inner("#wx")}</div>`));
+
+    // flow the blocks into A4 pages: a block that would run past the page body starts a new page
+    document.body.appendChild(box);
+    const newPage=()=>{ const pg=document.createElement("div"); pg.className="rpage";
+      pg.innerHTML=`<div class="rh"><div><b>LUXBANO</b> · AI Skin Lab</div><div class="rno"></div></div><div class="rbody"></div><div class="rfoot">${esc(t("pdfLocal"))} ${esc(t("disclaimer"))}</div>`;
+      box.appendChild(pg); return pg.querySelector(".rbody"); };
+    const imgsReady=el=>Promise.all([...el.querySelectorAll("img")].map(im=>im.complete?0:new Promise(ok=>{ im.onload=im.onerror=ok; })));
+    let body=newPage();
+    for (const html of blocks){
+      const el=document.createElement("div"); el.innerHTML=html; body.appendChild(el); await imgsReady(el);
+      if (el.offsetTop+el.offsetHeight>body.offsetTop+body.clientHeight && body.children.length>1){ el.remove(); body=newPage(); body.appendChild(el); }
+    }
+    const n=box.children.length;
+    [...box.querySelectorAll(".rno")].forEach((e,i)=>e.textContent=`${i+1} / ${n}`);
+    const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    for (const [i,pg] of [...box.children].entries()){
+      const cv=await html2canvas(pg,{scale:2,backgroundColor:"#FFFDF8",logging:false});
+      if (i) pdf.addPage();
+      pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
+    }
+    pdf.save(`LUXBANO-Skin-Report-${ymd}.pdf`);
+    track("pdf_download",{pages:n,withImage:R.has});
+    btn.textContent=t("pdfBtn");
+  }catch(e){ console.error(e); btn.textContent=t("pdfErr"); setTimeout(()=>btn.textContent=t("pdfBtn"),3000); }
+  box.remove(); btn.disabled=false;
+}
+$("#pdfBtn").onclick=makePDF;
 
 /* ============================================================
    Lead capture + voucher
@@ -1313,7 +1740,7 @@ function showVoucher(v){
 $("#shareBtn").onclick=async()=>{
   const url=location.origin+location.pathname+"?src=share&lang="+S.lang;
   const pn=PRODUCTS[S.result.ranked[0]].name[S.lang];
-  const text=S.result.has?t("shareText")(pn,S.result.overall):t("shareTextQ")(pn);
+  const text=t("shareCode")(S.result.code,CODE_NAME[S.result.code][S.lang])+(S.result.has?t("shareText")(pn,S.result.overall):t("shareTextQ")(pn));
   track("share_click");
   try{
     if (navigator.share) await navigator.share({title:"LUXBANO AI Skin Lab",text,url});
@@ -1325,7 +1752,7 @@ $("#shareBtn").onclick=async()=>{
    Flow / booth mode / language
    ============================================================ */
 function reset(){
-  stopCam(); Object.assign(S,{qi:0,answers:{},pts:null,img:null,shotURL:null,result:null,scanT0:0,lostT:0});
+  stopCam(); Object.assign(S,{qi:0,answers:{},pts:null,img:null,shotURL:null,result:null,scanT0:0,lostT:0,view:"res",layers:[]});
   ["#fName","#fPhone"].forEach(s=>$(s).value=""); $("#fConsent").checked=false; $("#fMkt").checked=false; $("#getVoucher").disabled=true;
   warn(""); camUI("idle"); show("s-home");
 }
